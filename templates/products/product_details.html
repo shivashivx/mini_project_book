@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}MyBazzar:{{prod.name}} {% endblock %}
+
+{% block content %}
+<body>
+    <div>
+        <h1>{{prod.name}}</h1>
+        <img src="{{prod.image.url}}">
+    
+        <ul>
+            <li><b>Category : </b> {{prod.category}}</li>
+            <li><b>Price : </b>{{prod.price}} rs</li>
+            <li><b>Stock : </b>{{prod.stock}}</li>
+            <li><b>Status : </b>{% if prod.is_active %}Available{% endif %}</li>
+            
+        </ul>           
+
+       <div>
+            <a href="{% url 'products:edit_product' prod.slug %}">Edit</a>
+            <a href="{% url 'products:delete_product' prod.slug %}" onclick="return productDelete()">Delete</a>
+            <a href="{% url 'products:add_product_image' %}">Add Product Image</a>
+       </div>
+
+       <p>{{prod.description}}</p>
+
+        <div>
+            {% for img in images %}
+                <img src="{{img.image.url}}" style="width:200px;height:250px">
+            {% endfor %}
+        </div>
+              
+    </div>
+    <script>
+        function productDelete(){
+            let choice=confirm("Are you wish to delete this product ?")
+            return choice
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+</head>
+<body>
+
+    <h2>Add Book</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- <label>Book Title:</label><br>
+        <input type="text" name="title" required><br><br> -->
+
+        <label>Product Name:</label><br>
+        <input type="text" name="product" required><br><br>
+
+        <label>Stock:</label><br>
+        <input type="number" name="stock" required><br><br>
+
+
+        <label>Author:</label><br>
+        <input type="text" name="author" required><br><br>
+
+        <label>Category:</label><br>
+        <select name="category" required>
+            {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.category }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Price:</label><br>
+        <input type="number" name="price" step="0.01" required><br><br>
+
+        <label>Description:</label><br>
+        <textarea name="description" rows="4"></textarea><br><br>
+
+
+        <!-- <label>Image</label>
+        <input type="file" name="image"> -->
+
+        <label>image</label>
+        <input type="file" name="image" >
+
+
+        <button type="submit">Add Book</button>
+    </form>
+
+</body>
+</html>

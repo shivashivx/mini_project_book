@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product {% endblock %}
+
+{% block content %}
+    <h1>Edit Product</h1>
+    <form method="post" action="{% url 'products:edit_product' prod.slug %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <div>
+                <p>Current Image</p>
+                <img src="{{prod.image.url}}">
+            </div>
+
+            <div>
+                <label>Product Name</label>
+                <input type="text" name="product" value="{{prod.name}}">
+            </div>
+            <div>
+                <label>Category</label>
+                <select name="category">
+                    {% for cat in categories %}
+                        <option value="{{cat.id}}" {% if prod.category.category == cat.category %}selected{% endif %}>{{cat.category}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Price</label>
+                <input type="number" name="price" value="{{prod.price}}">
+            </div>
+            <div>
+                <label>Description</label>
+                <textarea name="description">{{prod.description}}</textarea>
+            </div>
+            
+            <div>
+                <label>Image</label>
+                <input type="file" name="image">
+            </div>
+
+            <div>
+                <label>Stock</label>
+                <input type="number" min="0" name="stock" value="{{prod.stock}}">
+            </div>
+            <div>
+                <input type="submit" value="Save Changes">
+            </div>
+        </div>
+
+    </form>
+
+{% endblock %}

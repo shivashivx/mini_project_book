@@ -3,4 +3,7 @@ from django.contrib import admin
 # Register your models here.
 from .models import Category
 
-admin.site.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    prepopulated_fields={"slug":["category",]}
+
+admin.site.register(Category,CategoryAdmin)

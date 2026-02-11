@@ -1,45 +1,46 @@
 from django.db import models
 from django.utils.text import slugify
-
+from credentials.models import Seller
 
 
 # Create your models here.
 
 class Category(models.Model):
-    name = models.CharField(max_length=100, unique=True)
-    slug = models.SlugField(max_length=120, unique=True, blank=True)
-    description = models.TextField(blank=True)
-
-    def save(self,*args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super(Category,self).save(*args, **kwargs)
-
-    def __str__(self):
-        return self.name
-
-
-
-
-class Product(models.Model):
-    category = models.ForeignKey(
-        Category,
-        on_delete=models.CASCADE,
-        related_name='products'
-    )
-
-    title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=220, unique=True, blank=True)
-    author = models.CharField(max_length=150)
-    description = models.TextField(blank=True)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
-    is_active = models.BooleanField(default=True)
-    image=models.ImageField(upload_to="product",default="product/book.jpg")
+    category=models.CharField(max_length=70,unique=True)
+    image=models.ImageField(upload_to="categories",default="categories/category1.jpg")
+    slug=models.SlugField()
+    is_active=models.BooleanField(default=True)
     
-    def save(self, *args, **kwargs):
+    def save(self,*args,**kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
-        super(Product, self).save(*args, **kwargs)
+            self.slug=slugify(self.category)
+        return super().save(*args,**kwargs)
+
+
 
     def __str__(self):
-        return self.title
+        return self.category
+    
+class Product(models.Model):
+    name=models.CharField(max_length=200,unique=True)
+    seller=models.ForeignKey(Seller,on_delete=models.CASCADE)
+    author=models.CharField(max_length=50)
+    category=models.ForeignKey(Category,on_delete=models.CASCADE)
+    slug=models.SlugField(unique=True)
+    description=models.TextField()
+    price=models.DecimalField(max_digits=10,decimal_places=2)
+    stock=models.PositiveIntegerField()
+    image=models.ImageField(upload_to="products",default="product/book.jpg")
+    is_active=models.BooleanField(default=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+
+    def save(self,*args,**kwargs):
+        if not self.slug:
+            self.slug=slugify(self.name)
+        return super().save(*args,**kwargs)
+
+
+
+class ProductImage(models.Model):
+    product=models.ForeignKey(Product,on_delete=models.CASCADE,related_name="product_image")
+    image=models.ImageField(upload_to="products",default="product/book.jpg")

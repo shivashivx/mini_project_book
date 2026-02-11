@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product Image{% endblock %}
+
+{% block content %}
+    <form method="post" action="" enctype="multipart/form-data">
+        {% csrf_token %} 
+        <div>
+            <label>Select Product</label>
+            <select name="product">
+                {% for prod in products %}
+                    <option value="{{prod.slug}}">{{prod.name}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Image</label>
+            <input type="file" name="prod_image">
+        </div>
+        <div>
+            <input type="submit" value="Add image">
+        </div>
+
+    </form>
+{% endblock %}
