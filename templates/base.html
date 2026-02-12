@@ -240,37 +240,36 @@
                 <li class="nav-item">
                   <a class="nav-link me-4" href="index.html">Shop</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link me-4" href="index.html">Blogs</a>
-                </li>
                 <li class="nav-item dropdown">
                   <a class="nav-link me-4 dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
-                    aria-expanded="false">Pages</a>
+                    aria-expanded="false">Register</a>
                   <ul class="dropdown-menu animate slide border">
                     <li>
-                      <a href="index.html" class="dropdown-item fw-light">About</a>
+                      <a href="{% url 'credentials:seller_register' %}" class="dropdown-item fw-light">Seller</a>
                     </li>
+                    
                     <li>
-                      <a href="index.html" class="dropdown-item fw-light">Shop</a>
+                      <a href="{% url 'credentials:register' %}" class="dropdown-item fw-light">Buyer</a>
                     </li>
+                    
+                  </ul>
+                </li>
+
+                  <li class="nav-item">
+                  <a class="nav-link me-4" href="{% url 'credentials:login' %}">Login</a>
+                </li>
+
+
+                <li class="nav-item dropdown">
+                  <a class="nav-link me-4 dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                    aria-expanded="false">category</a>
+                  <ul class="dropdown-menu animate slide border">
+                    {% for cat in categories %}
                     <li>
-                      <a href="index.html" class="dropdown-item fw-light">Single Product</a>
+                      <a href="{% url 'products:products_by_category' cat.slug %}" class="dropdown-item fw-light">{{ cat.category}}</a>
                     </li>
-                    <li>
-                      <a href="index.html" class="dropdown-item fw-light">Cart</a>
-                    </li>
-                    <li>
-                      <a href="index.html" class="dropdown-item fw-light">Checkout</a>
-                    </li>
-                    <li>
-                      <a href="index.html" class="dropdown-item fw-light">Blog</a>
-                    </li>
-                    <li>
-                      <a href="index.html" class="dropdown-item fw-light">Single Post</a>
-                    </li>
-                    <li>
-                      <a href="index.html" class="dropdown-item fw-light">Contact</a>
-                    </li>
+                    {% endfor %}
+                    
                   </ul>
                 </li>
                 <li class="nav-item">
@@ -449,7 +448,6 @@
           </div>
         </div>
       </nav>
-
     </header>
 
 

@@ -11,6 +11,9 @@ def home(request):
 def contact(request):
     return render(request,"core/contact_us.html")
 
+def base(request):
+    return render(request,"base.html")
+
 
 
 
