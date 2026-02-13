@@ -10,16 +10,7 @@
     <form method="post">
         {% csrf_token %}
 
-        <!-- Category Name -->
-        <label>Category Name:</label><br>
-        <input type="text" name="name" required>
-        <br><br>
-
-        <!-- Category Description -->
-        <label>Description:</label><br>
-        <textarea name="description"></textarea>
-        <br><br>
-
+       {{form.as_p}}
         <!-- Submit Button -->
         <button type="submit">Add Category</button>
     </form>

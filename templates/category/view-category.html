@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Categories</title>
+ 
+</head>
+<body>
+
+    <h1>Categories</h1>
+
+    {% if catg %}
+        {% for cat in catg %}
+            <div class="category-box">
+                <div class="category-name">
+                    {{ cat.category }}
+                </div>
+                <div class="category-desc">
+                    {{ cat.description }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No categories available.</p>
+    {% endif %}
+
+</body>
+</html>

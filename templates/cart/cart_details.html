@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view cart</title>
+</head>
+<body>
+    <h1>My cart</h1>
+    <table border="2px" cellpadding="8px">
+        <thead>
+            <tr>
+                <th>product</th>
+                <th>price</th>
+                <th>quantity</th>
+                <th>total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in items %}
+            <tr>
+                <td>{{i.product.title}}</td>
+                <td>{{i.product.price}}</td>
+                <td>
+                    <a href="{% url 'cart:add-quantity' i.id %}">➕</a>
+                    {{i.quantity}}
+                    <a href="{% url 'cart:minus-quantity' i.id %}">➖</a>
+                </td>
+
+                <td>{{i.total_price}}</td>
+                <td>
+                    <a href="{% url 'cart:cart-delete' i.id %}">🗑 Delete</a>
+                </td>
+            </tr>
+      
+
+            {% endfor %}
+            <tr>
+                <td colspan="3"><strong>Grand Total</strong></td>
+                <td><strong>{{ grand_total }}</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    
+</body>
+</html>

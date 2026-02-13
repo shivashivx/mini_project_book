@@ -11,6 +11,7 @@ class ProductForm(forms.ModelForm):
             'description',
             'title',
             'image',
+            
         ]
 
 class CategoryForm(forms.ModelForm):

@@ -21,12 +21,13 @@
                 <th>price</th>
                 <th>is_active</th>
                 <th>image</th>
+                <th>quantity</th>
             </tr>
 
             </thead>
             <tbody>
                 {% for prts in product %}
-            </tbody>
+          
             <tr>
                 <td>{{prts.category}}</td>
                 <td>{{prts.title}}</td>
@@ -35,13 +36,36 @@
                 <td>{{prts.description}}</td>
                 <td>{{prts.price}}</td>
                 <td>{{prts.is_active}}</td>
-                <td>{{prts.image}}</td>
-                {% endfor %}
+                <td>
+                    {% if prts.image %}
+                        <img src="{{ prts.image.url }}" width="80" height="100">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>{{prts.quantity}}</td>
+                <td>
+                    <a href="{% url 'products:edit_product' prts.id %}">
+                        ✏️ Edit
+                    </a>
+                </td>
+
+                <td>
+                    <a href="{% url 'cart:add_cart' prts.id %}">add cart</a>
+                </td>
+             
+            </tbody>
+                
 
             </tr>
+            
+           
+            {% endfor %}
            
 
         </table>
+      
+
 
     </div>
 

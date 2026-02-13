@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from credentials.models import Seller
 
 
 
@@ -28,9 +29,11 @@ class Product(models.Model):
     )
 
     title = models.CharField(max_length=200)
+    seller=models.ForeignKey(Seller,on_delete=models.CASCADE)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     author = models.CharField(max_length=150)
     description = models.TextField(blank=True)
+    quantity=models.CharField(max_length=10)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     is_active = models.BooleanField(default=True)
     image=models.ImageField(upload_to="product",default="product/book.jpg")
@@ -42,3 +45,8 @@ class Product(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ProductImage(models.Model):
+    product=models.ForeignKey(Product,on_delete=models.CASCADE,related_name="product_image")
+    image=models.ImageField(upload_to="products",default="products/default-product.png")
